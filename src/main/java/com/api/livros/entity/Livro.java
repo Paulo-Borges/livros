@@ -18,7 +18,7 @@ public class Livro {
     private int ano;
     private double preco;
 
-    public Livro(long id, String nome, String autor, int ano, double preco) {
+    public Livro(Long id, String nome, String autor, int ano, double preco) {
         this.id = id;
         this.nome = nome;
         this.autor = autor;

@@ -44,7 +44,7 @@ public class LivroController {
         return livroService.adicionarLivro(livro);
     }
 
-    @PutMapping
+    @PutMapping("{id}")
     public Livro atualizarLivro(@PathVariable Long id, @RequestBody Livro livroAtualizado) {
         return livroService.atualizarLivro(id, livroAtualizado);
     }
