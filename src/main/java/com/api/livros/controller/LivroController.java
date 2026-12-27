@@ -11,7 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.api.livros.entity.Livro;
+import com.api.livros.dto.LivroRequest;
+import com.api.livros.dto.LivroResponse;
 import com.api.livros.service.LivroService;
 
 @RestController
@@ -24,29 +25,29 @@ public class LivroController {
         this.livroService = livroService;
     }
 
-    @GetMapping
-    public List<Livro> buscarTodos(){
-        return livroService.buscarTodos();
-    }
+   @GetMapping
+public List<LivroResponse> buscarTodos(){
+    return livroService.buscarTodos();
+}
 
-     @GetMapping("{id}") //localhost:8080/livro/{id}
-    public Livro buscarPorId(@PathVariable Long id){
-        return livroService.buscarPorId(id).orElse(null);
-    }
+@GetMapping("{id}")
+public LivroResponse buscarPorId(@PathVariable Long id){
+    return livroService.buscarPorId(id).orElse(null);
+}
 
     @DeleteMapping("{id}") //localhost:8080/livro/{id}
     public void deletarLivro(@PathVariable Long id) {
         livroService.deletarLivro(id);
     }
 
-    @PostMapping
-    public Livro adicionarLivro(@RequestBody Livro livro) {
-        return livroService.adicionarLivro(livro);
-    }
+   @PostMapping
+public LivroResponse adicionarLivro(@RequestBody LivroRequest request) {
+    return livroService.adicionarLivro(request);
+}
 
-    @PutMapping("{id}")
-    public Livro atualizarLivro(@PathVariable Long id, @RequestBody Livro livroAtualizado) {
-        return livroService.atualizarLivro(id, livroAtualizado);
-    }
+@PutMapping("{id}")
+public LivroResponse atualizarLivro(@PathVariable Long id, @RequestBody LivroRequest request) {
+    return livroService.atualizarLivro(id, request);
+}
 
 }
