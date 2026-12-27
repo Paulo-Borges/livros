@@ -1,8 +1,10 @@
 package com.api.livros.dto;
 
+import java.math.BigDecimal;
+
 import com.api.livros.entity.Livro;
 
-public record LivroResponse(Long id, String nome, String autor, int ano, double preco) {
+public record LivroResponse(Long id, String nome, String autor, Integer ano, BigDecimal preco) {
 
     public static LivroResponse fromEntity(Livro livro) {
         return new LivroResponse(

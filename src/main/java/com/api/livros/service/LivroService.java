@@ -1,13 +1,13 @@
 package com.api.livros.service;
 
 import java.util.List;
-import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
 import com.api.livros.dto.LivroRequest;
 import com.api.livros.dto.LivroResponse;
 import com.api.livros.entity.Livro;
+import com.api.livros.exception.LivroNaoEncontradoException;
 import com.api.livros.repository.LivroRepository;
 
 @Service
@@ -34,22 +34,25 @@ public class LivroService {
                 .toList();
     }
 
-    public Optional<LivroResponse> buscarPorId(Long id) {
-        return livroRepository.findById(id)
-                .map(LivroResponse::fromEntity);
+    public LivroResponse buscarPorId(Long id) {
+        return LivroResponse.fromEntity(buscarEntidade(id));
     }
 
     public void deletarLivro(Long id) {
-        livroRepository.deleteById(id);
+        livroRepository.delete(buscarEntidade(id));
     }
 
     public LivroResponse atualizarLivro(Long id, LivroRequest request) {
-        Livro livro = livroRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Livro não encontrado com id: " + id));
+        Livro livro = buscarEntidade(id);
         copiarDados(request, livro);
 
         Livro livroSalvo = livroRepository.save(livro);
         return LivroResponse.fromEntity(livroSalvo);
+    }
+
+    private Livro buscarEntidade(Long id) {
+        return livroRepository.findById(id)
+                .orElseThrow(() -> new LivroNaoEncontradoException(id));
     }
 
     private void copiarDados(LivroRequest request, Livro livro) {

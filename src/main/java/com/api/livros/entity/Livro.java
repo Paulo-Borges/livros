@@ -1,5 +1,8 @@
 package com.api.livros.entity;
 
+import java.math.BigDecimal;
+
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -15,10 +18,12 @@ public class Livro {
 
     private String nome;
     private String autor;
-    private int ano;
-    private double preco;
+    private Integer ano;
 
-    public Livro(Long id, String nome, String autor, int ano, double preco) {
+    @Column(precision = 10, scale = 2)
+    private BigDecimal preco;
+
+    public Livro(Long id, String nome, String autor, Integer ano, BigDecimal preco) {
         this.id = id;
         this.nome = nome;
         this.autor = autor;
@@ -54,19 +59,19 @@ public class Livro {
         this.autor = autor;
     }
 
-    public int getAno() {
+    public Integer getAno() {
         return ano;
     }
 
-    public void setAno(int ano) {
+    public void setAno(Integer ano) {
         this.ano = ano;
     }
 
-    public double getPreco() {
+    public BigDecimal getPreco() {
         return preco;
     }
 
-    public void setPreco(double preco) {
+    public void setPreco(BigDecimal preco) {
         this.preco = preco;
     }
 
